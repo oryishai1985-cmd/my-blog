@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>ייעוץ ארגוני – אנשים, תוצאות, צמיחה</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ייעוץ ארגוני לחברות וארגונים גדולים – שיפור ביצועים דרך האנשים, מנהלים וצוותים." />
+
+  <style>
+    :root {
+      --blue-dark: #0b3c5d;
+      --blue: #1e88e5;
+      --teal: #00a8a8;
+      --light-blue: #e3f2fd;
+      --white: #ffffff;
+      --gray-text: #555555;
+      --radius: 14px;
+      --shadow-soft: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      direction: rtl;
+      background: linear-gradient(135deg, #e3f2fd, #e0f7fa);
+      color: #123;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* כותרת עליונה */
+    header {
+      background: rgba(11, 60, 93, 0.96);
+      color: var(--white);
+      box-shadow: var(--shadow-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .logo-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-subtitle {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.1s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(227, 242, 253, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      background: var(--teal);
+      color: var(--white);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0, 168, 168, 0.4);
+    }
+
+    .nav-cta:hover {
+      background: #009090;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 32px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-tagline {
+      color: var(--teal);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--gray-text);
+      margin-bottom: 18px;
+    }
+
+    .hero-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-bullets span::before {
+      content: "✔ ";
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(30, 136, 229, 0.35);
+      transition: background 0.2s ease, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background: #1565c0;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      padding: 9px 16px;
+      border: 1px solid rgba(11, 60, 93, 0.2);
+      background: rgba(255, 255, 255, 0.9);
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--light-blue);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-image {
+      background: linear-gradient(145deg, rgba(30,136,229,0.18), rgba(0,168,168,0.14));
+      padding: 18px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-image-main {
+      background: url("https://images.pexels.com/photos/1181355/pexels-photo-1181355.jpeg?auto=compress&cs=tinysrgb&w=800") center/cover no-repeat;
+      border-radius: 18px;
+      min-height: 220px;
+    }
+
+    .hero-image-caption {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    /* מקטעים כלליים */
+    section {
+      padding: 32px 0;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    /* על המשרד */
+    .about {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 18px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+      gap: 18px;
+    }
+
+    .about p {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--gray-text);
+    }
+
+    .about-list {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      list-style: none;
+    }
+
+    .about-list li::before {
+      content: "• ";
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    /* כרטיסים – נושאי ייעוץ */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 16px 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .card-title {
+      font-weight: 700;
+      color: var(--blue-dark);
+      font-size: 1rem;
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      color: var(--teal);
+      font-weight: 600;
+    }
+
+    /* סרטונים */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .video-frame {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .video-card-text {
+      font-size: 0.85rem;
+      color: var(--gray-text);
+    }
+
+    /* חוות דעת */
+    .testimonials {
+      background: linear-gradient(135deg, rgba(30, 136, 229, 0.06), rgba(0, 168, 168, 0.09));
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--radius);
+      padding: 12px 10px;
+      font-size: 0.85rem;
+      color: var(--gray-text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .testimonial-company {
+      font-weight: 700;
+      color: var(--blue-dark);
+      font-size: 0.9rem;
+    }
+
+    .testimonial-meta {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* ידע והעשרה */
+    .knowledge-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 18px;
+    }
+
+    .knowledge-block {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: var(--radius);
+      padding: 16px 14px;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+      color: var(--gray-text);
+    }
+
+    .knowledge-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    .knowledge-list li::before {
+      content: "▶ ";
+      color: var(--blue);
+      font-size: 0.75rem;
+      margin-left: 2px;
+    }
+
+    /* יצירת קשר */
+    .contact {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-soft);
+      padding: 22px 18px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 20px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .field-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.18);
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--gray-text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-row span {
+      font-size: 0.85rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: var(--light-blue);
+      color: var(--blue-dark);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s;
+    }
+
+    .social-pill:hover {
+      background: #bbdefb;
+      transform: translateY(-1px);
+    }
+
+    .social-pill span {
+      font-size: 1rem;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 16px 0 24px;
+      font-size: 0.8rem;
+      color: #666;
+      text-align: center;
+    }
+
+    .footer-meta {
+      margin-top: 4px;
+      font-size: 0.78rem;
+    }
+
+    /* רספונסיביות */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .about-grid,
+      .videos-grid,
+      .knowledge-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .videos-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero {
+        padding-top: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .nav-links {
+        justify-content: flex-start;
+        font-size: 0.85rem;
+      }
+      .hero-inner {
+        gap: 16px;
+      }
+      .hero-title {
+        font-size: 1.7rem;
+      }
+      .cards-grid,
+      .videos-grid,
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-bullets {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- כותרת עליונה -->
+  <header>
+    <div class="container">
+      <nav class="nav">
+        <div class="logo">
+          <div class="logo-title">ייעוץ ארגוני – אנשים קודם</div>
+          <div class="logo-subtitle">לארגונים וחברות שרוצים לצמוח דרך האנשים</div>
+        </div>
+        <div class="nav-links">
+          <a href="#about">על המשרד</a>
+          <a href="#topics">נושאי ייעוץ</a>
+          <a href="#videos">סרטונים</a>
+          <a href="#knowledge">תכני העשרה</a>
+          <a href="#testimonials">חוות דעת</a>
+          <a href="#contact" class="nav-cta">שיחת היכרות</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="hero-tagline">ייעוץ ארגוני מותאם לארגונים גדולים</div>
+        <h1 class="hero-title">מממשים את הפוטנציאל האנושי של הארגון</h1>
+        <p class="hero-subtitle">
+          ליווי הנהלות, מנהלים וצוותים בתהליכי שינוי, שיפור ביצועים והטמעת תרבות ארגונית שמביאה תוצאות –
+          דרך אנשים מחוברים, מובילים ומדויקים.
+        </p>
+        <div class="hero-bullets">
+          <span>שיפור אפקטיביות מנהלים וצוותים</span>
+          <span>בניית תרבות ארגונית מבוססת ערכים</span>
+          <span>ליווי תהליכי שינוי וצמיחה</span>
+          <span>פיתוח זהות ארגונית ומיתוג פנימי</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">קבעו שיחת אבחון ללא התחייבות</a>
+          <a href="#topics" class="btn-secondary">צפו בנושאי ייעוץ מומלצים</a>
+        </div>
+        <div class="hero-meta">
+          עודכן לאחרונה: 2025 | זמינות לליווי ארגונים בארץ ובעולם
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-image-main"></div>
+        <div class="hero-image-caption">
+          מפגשי עומק עם הנהלה בכירה, סדנאות עבודה לצוותים ותהליכי הטמעה מובנים – בשילוב כלים פרקטיים, מדדי הצלחה
+          ברורים ושפה ארגונית משותפת.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- על המשרד -->
+  <section id="about">
+    <div class="container">
+      <div class="about">
+        <div class="section-header">
+          <h2 class="section-title">על המשרד ועל גישת הייעוץ</h2>
+          <p class="section-subtitle">
+            ייעוץ ארגוני מעשי, מחובר לשטח, עם כבוד לאנשים ולמציאות הארגונית.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <p>
+              המשרד לייעוץ ארגוני מתמחה בליווי חברות וארגונים גדולים, מערכות ציבוריות ומסגרות מרובות-אנשים.
+              הגישה שלנו משלבת בין חשיבה אסטרטגית, עבודה צמודה עם מנהלים בשטח, ופיתוח כלים מעשיים לצוותים.
+            </p>
+            <p>
+              כל תהליך נבנה יחד איתכם – החל משלב האבחון, דרך הגדרת יעדים, ועד תרגום למדדי הצלחה ותוכנית עבודה ברורה.
+            </p>
+            <ul class="about-list">
+              <li>מעל 10 שנות ניסיון בליווי ארגונים גדולים ומורכבים</li>
+              <li>שילוב בין הנהלה בכירה, דרגי ניהול ביניים והשטח</li>
+              <li>התמקדות במדדי הצלחה ברורים ולא רק בתחושות</li>
+              <li>עבודה בכלים מגוונים: שיחות, סדנאות, תצפיות וליווי בשטח</li>
+            </ul>
+          </div>
+
+          <div>
+            <p><strong>למי הייעוץ מתאים?</strong></p>
+            <p>
+              לחברות וארגונים שרוצים להגדיל מחויבות, אחריות וביצועים; למערכות ציבוריות שרוצות לשפר שירות ותיאום;
+              ולמסגרות גדולות שמבינות שהשינוי האמיתי מתחיל באנשים.
+            </p>
+            <p>
+              בשיחת ההיכרות נגדיר יחד מה האתגר המרכזי, אילו יחידות מעורבות, ומהם הצעדים הראשוניים כדי לזוז קדימה –
+              בלי התחייבות לתהליך מלא מראש.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- נושאי ייעוץ -->
+  <section id="topics">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">נושאי ייעוץ מומלצים</h2>
+        <p class="section-subtitle">
+          מודולים שניתן לשלב לתהליך שלם או לבחור כמיקוד ממוקד לצוות או לאגף.
+        </p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-title">פיתוח מנהלים</div>
+          <div class="card-tag">מנהלים קו ראשון ומנהלים בכירים</div>
+          <p>
+            ליווי מנהלים בהגדרת תפקיד, הנעת עובדים, שיחות משוב, קבלת החלטות בתנאי עומס, ועבודה מאוזנת בין משימות לאנשים.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">עבודת צוות וממשקי עבודה</div>
+          <div class="card-tag">צוותים רב-מערכתיים</div>
+          <p>
+            שיפור התיאום בין אגפים, בניית שפה משותפת, הגדרת תחומי אחריות, והפחתת "זריקות אחריות" בין יחידות.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">תרבות ארגונית ומחוברות</div>
+          <div class="card-tag">הנהלה ו-HR</div>
+          <p>
+            הגדרת ערכים ארגוניים אופרטיביים, בניית מנגנוני מחוברות, ושיפור חוויית עובד לאורך מחזור החיים בארגון.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">ניהול שינוי וצמיחה</div>
+          <div class="card-tag">ארגונים בצמיחה / רה-ארגון</div>
+          <p>
+            ליווי הנהלה וצוותים בתקופות שינוי – הרחבת פעילות, שינוי מבני, מיזוגים, או מעבר למודלי עבודה חדשים.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">מנהיגות בשטח</div>
+          <div class="card-tag">מסגרות מבצעיות / חינוכיות</div>
+          <p>
+            פיתוח מנהיגות מעשית, הבנת השפעה אישית, התמודדות עם התנגדויות, ותפקוד במצבי לחץ וחוסר ודאות.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">אבחון ארגוני ממוקד</div>
+          <div class="card-tag">פנים-ארגוני</div>
+          <p>
+            תהליך קצר של מיפוי אתגרים, חוזקות וסיכונים – כדי לספק תמונת מצב אמיתית להנהלה ולקבלת החלטות.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- סרטונים -->
+  <section id="videos">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">סרטונים והסברים</h2>
+        <p class="section-subtitle">
+          טעימה מהשפה, התפיסה והכלים המעשיים שאיתם אנחנו מגיעים לשטח.
+        </p>
+      </div>
+
+      <div class="videos-grid">
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="מבוא לייעוץ ארגוני" allowfullscreen></iframe>
+          </div>
+          <div class="video-card-title">מבוא לייעוץ ארגוני ממוקד אנשים</div>
+          <div class="video-card-text">
+            סרטון קצר שמסביר איך להפוך ייעוץ ארגוני מתהליך חד-פעמי לשפה ניהולית יומיומית.
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="ניהול שינוי" allowfullscreen></iframe>
+          </div>
+          <div class="video-card-title">ניהול שינוי בארגון מורכב</div>
+          <div class="video-card-text">
+            גישה לניהול שינוי עם דרגי הנהלה, מנהלים ועובדים, כולל עבודה עם התנגדויות וחרדות.
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="פיתוח מנהלים" allowfullscreen></iframe>
+          </div>
+          <div class="video-card-title">פיתוח מנהלים – מעבר מניהול תגובתי למנהיגות מובילה</div>
+          <div class="video-card-text">
+            דוגמאות פרקטיות לשיחות ניהול, טיפול בביצועים נמוכים וחיזוק אחריות אישית.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- חוות דעת -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">חוות דעת ושותפים לדרך</h2>
+        <p class="section-subtitle">
+          ארגונים שבחרו להשקיע באנשים – ולראות תוצאות בשטח.
+        </p>
+      </div>
+
+      <div class="testimonials">
+        <div class="testimonials-grid">
+          <div class="testimonial">
+            <div class="testimonial-company">חברת טכנולוגיה גלובלית</div>
+            <div class="testimonial-meta">ליווי הנהלה וצוותי מוצר | 9 חודשים</div>
+            <p>
+              "הצלחתם לחבר בין המספרים לבין האנשים. העובדים מרגישים חלק מהתמונה ולא רק 'מבצעים'. השיח השתנה,
+              והאחריות גדלה בצורה מורגשת."
+            </p>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial-company">רשות ציבורית גדולה</div>
+            <div class="testimonial-meta">שיפור שירות וממשקי עבודה</div>
+            <p>
+              "נוצרה שפה משותפת בין יחידות שלא תקשרו שנים. יש פחות האשמות הדדיות ויותר פתרונות משותפים. התהליך היה מקצועי, מדויק ומאוד מכבד."
+            </p>
+          </div>
+
+          <div class="testimonial">
+            <div class="testimonial-company">רשת חינוכית</div>
+            <div class="testimonial-meta">פיתוח מנהלים וראשי צוותים</div>
+            <p>
+              "מפגשי הפיתוח היו מחוברים לשטח. מנהלים מדווחים על פחות כיבוי שריפות ויותר יוזמה והובלה מצדם."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ידע ותכני העשרה -->
+  <section id="knowledge">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">ידע, תובנות ותכני העשרה</h2>
+        <p class="section-subtitle">
+          משאבים שיכולים לסייע לכם לחשוב אחרת על אנשים, תוצאות ותרבות ארגונית.
+        </p>
+      </div>
+
+      <div class="knowledge-grid">
+        <div class="knowledge-block">
+          <h3 style="margin-bottom:8px; color: var(--blue-dark); font-size:1rem;">
+            מאמרים וכלי חשיבה למנהלים
+          </h3>
+          <p>
+            תכנים קצרים ומדויקים שניתן לשלב בישיבות צוות, מפגשי הנהלה, ובשגרות ניהול שבועיות.
+          </p>
+          <ul class="knowledge-list">
+            <li>5 שאלות שכל מנהל צריך לשאול את עצמו פעם בחודש</li>
+            <li>איך מודדים "מחוברות" מעבר לסקרים חד-פעמיים</li>
+            <li>טעויות נפוצות באבחון ארגוני ומה אפשר לעשות אחרת</li>
+            <li>כיצד הופכים ערכים ארגוניים לכלים ניהוליים בשטח</li>
+          </ul>
+        </div>
+
+        <div class="knowledge-block">
+          <h3 style="margin-bottom:8px; color: var(--blue-dark); font-size:1rem;">
+            דוגמאות לתהליכי ליווי
+          </h3>
+          <p>
+            דוגמאות (בעילום שם) למבנה תהליכים: תהליך קצר וממוקד של 3 חודשים, לעומת ליווי ארוך טווח שנפרס על פני שנה ויותר.
+          </p>
+          <p style="margin-top:8px; font-size:0.85rem;">
+            בשיחת ההיכרות נוכל להתאים דוגמאות רלוונטיות לסוג הארגון שלכם: טכנולוגי, ציבורי, חינוכי, ביטחוני או אחר.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- יצירת קשר -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">יצירת קשר ושיחת היכרות</h2>
+        <p class="section-subtitle">
+          נשמח לשמוע על הארגון, האתגרים והאנשים – ולבדוק ביחד מה נכון לעשות.
+        </p>
+      </div>
+
+      <div class="contact">
+        <div class="contact-layout">
+          <!-- טופס (דוגמה) -->
+          <form class="contact-form">
+            <div>
+              <label class="field-label" for="name">שם מלא</label>
+              <input class="field-input" type="text" id="name" placeholder="שם איש קשר ראשי" />
+            </div>
+            <div>
+              <label class="field-label" for="company">שם הארגון / חברה</label>
+              <input class="field-input" type="text" id="company" placeholder="לדוגמה: רשות עירונית, חברת טכנולוגיה" />
+            </div>
+            <div>
+              <label class="field-label" for="role">תפקיד</label>
+              <input class="field-input" type="text" id="role" placeholder="מנכ״ל, מנהל משאבי אנוש, ראש אגף..." />
+            </div>
+            <div>
+              <label class="field-label" for="email">אימייל ליצירת קשר</label>
+              <input class="field-input" type="email" id="email" placeholder="name@company.com" />
+            </div>
+            <div>
+              <label class="field-label" for="phone">טלפון</label>
+              <input class="field-input" type="tel" id="phone" placeholder="050-0000000" />
+            </div>
+            <div>
+              <label class="field-label" for="message">קצת על האתגר / הצורך הייעוצי</label>
+              <textarea class="field-textarea" id="message" rows="4" placeholder="ספרו בקצרה על הארגון, הצוותים והאתגרים המרכזיים..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">שליחת פנייה</button>
+            <div class="contact-note">
+              *הטופס בדוגמה בלבד. בפיתוח מערכת אמיתית ניתן לחבר אותו למייל, CRM או וואטסאפ.
+            </div>
+          </form>
+
+          <!-- פרטי קשר -->
+          <div class="contact-info">
+            <div class="contact-row">
+              <strong>פרטי קשר ישירים</strong>
+              <span>טלפון: 050-0000000</span>
+              <span>אימייל: consulting@example.com</span>
+              <span>מיקום: מרכז הארץ | ליווי גם בזום לארגונים ברחבי העולם</span>
+            </div>
+
+            <div class="contact-row">
+              <strong>יצירת קשר מהירה ברשתות</strong>
+              <div class="social-links">
+                <a class="social-pill" href="https://wa.me/972500000000" target="_blank" rel="noopener">
+                  <span>🟢</span> וואטסאפ
+                </a>
+                <a class="social-pill" href="https://www.facebook.com" target="_blank" rel="noopener">
+                  <span>📘</span> פייסבוק
+                </a>
+                <a class="social-pill" href="https://www.instagram.com" target="_blank" rel="noopener">
+                  <span>📷</span> אינסטגרם
+                </a>
+                <a class="social-pill" href="https://www.linkedin.com" target="_blank" rel="noopener">
+                  <span>💼</span> לינקדאין
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <strong>למי זה מתאים?</strong>
+              <span>
+                לחברות, ארגונים ורשויות עם עשרות עד מאות עובדים, מערכות מורכבות או ממשקי עבודה רבים – שמבינים שהשינוי האמיתי
+                עובר דרך האנשים.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- פוטר -->
+  <footer>
+    <div class="container">
+      <div>© ייעוץ ארגוני – אנשים, תוצאות, צמיחה</div>
+      <div class="footer-meta">
+        האתר נבנה לצורך תרגול ויכול לשמש בסיס לאתר אמיתי. ניתן לעדכן טקסטים, סרטונים ותמונות לפי ארגון אמיתי.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
